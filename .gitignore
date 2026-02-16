@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+.DS_Store
+.env
+.env.*
+*.log
+.cache
+_jobtracker
+_placemnt
+_resumbuilder
