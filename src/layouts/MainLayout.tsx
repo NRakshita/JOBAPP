@@ -11,7 +11,6 @@ const SIDEBAR_LINKS = [
 export function MainLayout() {
   return (
     <div className="min-h-screen flex bg-gray-50">
-      {/* Sidebar */}
       <aside className="w-64 bg-white border-r border-gray-200 flex flex-col shrink-0">
         <div className="p-6 border-b border-gray-200">
           <Link to="/dashboard" className="font-semibold text-gray-900 text-lg">
@@ -23,7 +22,7 @@ export function MainLayout() {
             <NavLink
               key={to}
               to={to}
-              end={to === '/dashboard'}
+              end={to === '/dashboard' || to === '/resume-builder'}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
@@ -38,23 +37,13 @@ export function MainLayout() {
           ))}
         </nav>
       </aside>
-
-      {/* Main area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Navbar */}
         <header className="h-14 px-6 flex items-center justify-between border-b border-gray-200 bg-white shrink-0">
           <span className="font-medium text-gray-700">Unified Job Platform</span>
-          <div className="flex items-center gap-4">
-            <NavLink
-              to="/dashboard"
-              className="text-sm text-gray-600 hover:text-indigo-600"
-            >
-              Home
-            </NavLink>
-          </div>
+          <NavLink to="/dashboard" className="text-sm text-gray-600 hover:text-indigo-600">
+            Home
+          </NavLink>
         </header>
-
-        {/* Main content */}
         <main className="flex-1 p-6 overflow-auto">
           <Outlet />
         </main>

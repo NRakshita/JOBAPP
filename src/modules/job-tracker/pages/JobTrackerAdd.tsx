@@ -1,130 +1,91 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useJobStore } from '@/store'
-import { Button, Input } from '@/components'
-
-const MODES = ['Remote', 'Hybrid', 'Onsite']
-const SOURCES = ['LinkedIn', 'Naukri', 'Indeed']
+import { Button } from '@/components'
+import type { JobEntry } from '@/core/types'
 
 export function JobTrackerAdd() {
   const navigate = useNavigate()
   const { addJob } = useJobStore()
-  const [title, setTitle] = useState('')
-  const [company, setCompany] = useState('')
-  const [location, setLocation] = useState('')
-  const [mode, setMode] = useState('')
-  const [experience, setExperience] = useState('')
-  const [salaryRange, setSalaryRange] = useState('')
-  const [source, setSource] = useState('')
-  const [applyUrl, setApplyUrl] = useState('')
-  const [description, setDescription] = useState('')
-  const [skillsStr, setSkillsStr] = useState('')
+  const [form, setForm] = useState<Omit<JobEntry, 'id'>>({
+    title: '',
+    company: '',
+    location: '',
+    mode: 'Hybrid',
+    experience: 'Fresher',
+    skills: [],
+    source: '',
+    postedDaysAgo: 0,
+    salaryRange: '',
+    applyUrl: '',
+    description: '',
+  })
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    addJob({
-      title: title.trim() || 'Untitled',
-      company: company.trim() || 'Unknown',
-      location: location.trim() || '',
-      mode: mode || 'Hybrid',
-      experience: experience.trim() || '',
-      skills: skillsStr ? skillsStr.split(',').map((s) => s.trim()).filter(Boolean) : [],
-      source: source || 'LinkedIn',
-      postedDaysAgo: 0,
-      salaryRange: salaryRange.trim() || '',
-      applyUrl: applyUrl.trim() || '#',
-      description: description.trim() || '',
-    })
+    addJob(form)
     navigate('/job-tracker')
   }
 
+  const update = (patch: Partial<Omit<JobEntry, 'id'>>) =>
+    setForm((f) => ({ ...f, ...patch }))
+
   return (
-    <div className="max-w-2xl">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Add Job</h1>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <Input
-          label="Job Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="e.g. SDE Intern"
-        />
-        <Input
-          label="Company"
-          value={company}
-          onChange={(e) => setCompany(e.target.value)}
-        />
-        <Input
-          label="Location"
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-        />
+    <div className="max-w-2xl space-y-6">
+      <h1 className="text-2xl font-bold text-gray-900">Add Job</h1>
+      <form onSubmit={handleSubmit} className="space-y-4 bg-white p-6 rounded-xl border border-gray-200">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Mode</label>
-          <select
-            value={mode}
-            onChange={(e) => setMode(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-          >
-            <option value="">Select</option>
-            {MODES.map((m) => (
-              <option key={m} value={m}>{m}</option>
-            ))}
-          </select>
-        </div>
-        <Input
-          label="Experience"
-          value={experience}
-          onChange={(e) => setExperience(e.target.value)}
-          placeholder="e.g. Fresher, 0-1"
-        />
-        <Input
-          label="Salary Range"
-          value={salaryRange}
-          onChange={(e) => setSalaryRange(e.target.value)}
-        />
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Source</label>
-          <select
-            value={source}
-            onChange={(e) => setSource(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-          >
-            <option value="">Select</option>
-            {SOURCES.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-        </div>
-        <Input
-          label="Apply URL"
-          value={applyUrl}
-          onChange={(e) => setApplyUrl(e.target.value)}
-          placeholder="https://..."
-        />
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Skills (comma-separated)</label>
+          <label className="block text-sm font-medium text-gray-700">Title</label>
           <input
             type="text"
-            value={skillsStr}
-            onChange={(e) => setSkillsStr(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-            placeholder="React, TypeScript, Node"
+            value={form.title}
+            onChange={(e) => update({ title: e.target.value })}
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg"
+            required
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+          <label className="block text-sm font-medium text-gray-700">Company</label>
+          <input
+            type="text"
+            value={form.company}
+            onChange={(e) => update({ company: e.target.value })}
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg"
+            required
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700">Location</label>
+          <input
+            type="text"
+            value={form.location}
+            onChange={(e) => update({ location: e.target.value })}
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700">Apply URL</label>
+          <input
+            type="url"
+            value={form.applyUrl}
+            onChange={(e) => update({ applyUrl: e.target.value })}
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700">Description</label>
           <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            rows={4}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+            value={form.description}
+            onChange={(e) => update({ description: e.target.value })}
+            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg"
+            rows={3}
           />
         </div>
         <div className="flex gap-2">
-          <Button type="submit">Save Job</Button>
-          <Button type="button" variant="secondary" onClick={() => navigate('/job-tracker')}>
-            Cancel
-          </Button>
+          <Button type="submit">Save</Button>
+          <Link to="/job-tracker">
+            <Button type="button" variant="secondary">Cancel</Button>
+          </Link>
         </div>
       </form>
     </div>

@@ -1,3 +1,5 @@
+export type JobStatus = 'Not Applied' | 'Applied' | 'Rejected' | 'Selected'
+
 export interface JobEntry {
   id: string
   title: string
@@ -11,12 +13,12 @@ export interface JobEntry {
   salaryRange: string
   applyUrl: string
   description: string
+  attachedResumeId?: string
 }
-
-export type JobStatus = 'Not Applied' | 'Applied' | 'Rejected' | 'Selected'
 
 export interface PlacementProgress {
   completedResources: number
   totalResources: number
+  completedResourceIds: string[]
   lastActivity?: string
 }

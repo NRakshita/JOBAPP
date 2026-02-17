@@ -12,7 +12,7 @@ export const SEED_JOBS: JobEntry[] = [
     source: 'LinkedIn',
     postedDaysAgo: 1,
     salaryRange: '₹40k–₹60k/month Internship',
-    applyUrl: 'https://www.amazon.jobs/en/jobs/example-1',
+    applyUrl: 'https://www.amazon.jobs/en/search?base_query=SDE+Intern&loc_query=Bangalore',
     description: 'Work on real customer-facing systems with mentorship from senior engineers.',
   },
   {
@@ -26,7 +26,7 @@ export const SEED_JOBS: JobEntry[] = [
     source: 'Naukri',
     postedDaysAgo: 3,
     salaryRange: '3–5 LPA',
-    applyUrl: 'https://www.naukri.com/tcs-get-apply',
+    applyUrl: 'https://www.naukri.com/tcs-jobs?k=Graduate+Engineer+Trainee',
     description: 'Join our GET program and get trained on enterprise technologies.',
   },
   {
@@ -40,7 +40,7 @@ export const SEED_JOBS: JobEntry[] = [
     source: 'LinkedIn',
     postedDaysAgo: 0,
     salaryRange: '6–10 LPA',
-    applyUrl: 'https://razorpay.com/jobs/junior-backend',
+    applyUrl: 'https://razorpay.com/jobs/?team=Engineering&role=Backend',
     description: 'Build and maintain payment and banking APIs used by lakhs of businesses.',
   },
   {
@@ -54,7 +54,7 @@ export const SEED_JOBS: JobEntry[] = [
     source: 'Indeed',
     postedDaysAgo: 2,
     salaryRange: '₹25k–₹35k/month Internship',
-    applyUrl: 'https://www.flipkartcareers.com/interns',
+    applyUrl: 'https://www.flipkartcareers.com/#!/joblist?title=Intern',
     description: 'Contribute to customer-facing web experiences for one of India\'s largest e-commerce platforms.',
   },
   {
@@ -68,7 +68,7 @@ export const SEED_JOBS: JobEntry[] = [
     source: 'LinkedIn',
     postedDaysAgo: 1,
     salaryRange: '10–18 LPA',
-    applyUrl: 'https://www.freshworks.com/company/careers/react',
+    applyUrl: 'https://www.freshworks.com/company/careers/?department=Engineering&role=React',
     description: 'Build UI for our CRM and support products used globally.',
   },
 ]
