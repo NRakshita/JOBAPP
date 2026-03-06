@@ -9,3 +9,6 @@ dist
 _jobtracker
 _placemnt
 _resumbuilder
+
+# Integrated into src; keep local copy out of repo
+placemntRedi/

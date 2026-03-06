@@ -1,4 +1,11 @@
 export { Button } from './Button'
-export { Card } from './Card'
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from './Card'
 export { Modal } from './Modal'
 export { Input } from './Input'

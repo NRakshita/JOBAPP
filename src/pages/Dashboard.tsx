@@ -110,13 +110,13 @@ export function Dashboard() {
             </div>
           </Link>
           <Link
-            to="/placement-ready/progress"
+            to="/placement-ready/history"
             className="flex items-center gap-3 p-4 rounded-xl border border-gray-200 bg-white hover:border-indigo-200 hover:shadow-md transition-all"
           >
             <Briefcase className="w-8 h-8 text-indigo-500" />
             <div>
-              <p className="font-medium text-gray-900">Progress</p>
-              <p className="text-sm text-gray-500">Track your progress</p>
+              <p className="font-medium text-gray-900">History</p>
+              <p className="text-sm text-gray-500">JD analyses & progress</p>
             </div>
           </Link>
         </div>
